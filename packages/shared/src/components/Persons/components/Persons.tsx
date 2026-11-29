@@ -11,8 +11,6 @@ import { type IPerson } from '../interfaces/persons';
 import { getColumnCount } from '../utils';
 import BookmarksList from './BookmarksList';
 
-const SCROLLBAR_WIDTH_PX = 12;
-
 interface Props {
   persons: IPerson[];
   queryString: string;
@@ -23,7 +21,7 @@ interface Props {
 }
 
 type InnerProps = Props & {
-  bodyWidth: number;
+  contentWidth: number;
   scrollElement: HTMLDivElement | null;
   personToOpen: IPerson | undefined;
   personToOpenImage: string;
@@ -35,7 +33,7 @@ function PersonsInner({
   scrollButton = false,
   fullscreen,
   onBookmarkEdit,
-  bodyWidth,
+  contentWidth,
   scrollElement,
   personToOpen,
   personToOpenImage,
@@ -45,7 +43,7 @@ function PersonsInner({
   const isMobile = useIsMobile();
   const columnCount = getColumnCount(isMobile);
   const rowCount = Math.ceil(persons.length / columnCount);
-  const columnDimension = (bodyWidth - SCROLLBAR_WIDTH_PX) / columnCount;
+  const columnDimension = contentWidth / columnCount;
   const rowDimension = columnDimension + (isMobile ? 20 : 2);
   // oxlint-disable-next-line react/incompatible-library
   const rowVirtualizer = useVirtualizer({
@@ -70,7 +68,7 @@ function PersonsInner({
         {rowVirtualizer.getVirtualItems().map((virtualRow) => (
           <div
             key={virtualRow.key}
-            className="absolute top-0 left-0 flex h-(--virtual-row-height) w-full translate-y-(--virtual-row-start) pl-1.5"
+            className="absolute top-0 left-0 flex h-(--virtual-row-height) w-full translate-y-(--virtual-row-start)"
             style={{
               '--virtual-row-height': `${virtualRow.size}px`,
               '--virtual-row-start': `${virtualRow.start}px`,
@@ -108,7 +106,7 @@ function PersonsInner({
 
 function Persons(props: Props) {
   const { persons } = props;
-  const { ref: containerRef, width: bodyWidth } =
+  const { ref: contentRef, width: contentWidth } =
     useElementSize<HTMLDivElement>();
   const [scrollElement, setScrollElement] = useState<HTMLDivElement | null>(
     null
@@ -122,23 +120,25 @@ function Persons(props: Props) {
   const imageUrls = usePersonImageMap(persons.map(({ uid }) => uid));
 
   return (
-    <ScrollArea
-      ref={containerRef}
-      viewportRef={setScrollElement}
-      className="size-full"
-    >
-      {bodyWidth > 0 && (
-        <PersonsInner
-          {...props}
-          bodyWidth={bodyWidth}
-          scrollElement={scrollElement}
-          personToOpen={personToOpen}
-          personToOpenImage={
-            personToOpen ? (imageUrls[personToOpen.uid] ?? '') : ''
-          }
-          imageUrls={imageUrls}
-        />
-      )}
+    <ScrollArea viewportRef={setScrollElement} className="size-full">
+      {/* pr-2.5 matches the ScrollArea's overlay scrollbar width (w-2.5) */}
+      <div className="pr-2.5 pl-1.5">
+        {/* Unpadded, because useElementSize measures the border box */}
+        <div ref={contentRef}>
+          {contentWidth > 0 && (
+            <PersonsInner
+              {...props}
+              contentWidth={contentWidth}
+              scrollElement={scrollElement}
+              personToOpen={personToOpen}
+              personToOpenImage={
+                personToOpen ? (imageUrls[personToOpen.uid] ?? '') : ''
+              }
+              imageUrls={imageUrls}
+            />
+          )}
+        </div>
+      </div>
     </ScrollArea>
   );
 }
