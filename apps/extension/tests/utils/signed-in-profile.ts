@@ -28,11 +28,12 @@ interface ProfileOptions {
   keepPendingFlags?: boolean;
 }
 
-/** Must name every remote write a signed-in profile can make, or it escapes the guard. */
+/** Must name every tRPC write a signed-in profile can make, or it escapes the guard. */
 const ACCOUNT_WRITES = [
   'bookmarkAndPersonSave',
   'redirectionsPost',
   'upsertLastVisited',
+  'removeFile',
 ];
 
 /** Disposable copy of the authenticated profile, so destructive flows cannot touch the shared account. */
