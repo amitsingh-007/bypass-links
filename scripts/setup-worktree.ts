@@ -1,4 +1,4 @@
-// Runs before install, so only Node built-ins are available.
+// node_modules may not exist yet, so only Node built-ins are available.
 import { execSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -15,7 +15,7 @@ if (!projectRoot) {
 
 execSync('pnpm install --frozen-lockfile', { cwd: worktree, stdio: 'inherit' });
 
-if (path.resolve(projectRoot) !== worktree) {
+if (fs.realpathSync(projectRoot) !== fs.realpathSync(worktree)) {
   // Replace only symlinks so a real file in the worktree always survives.
   for (const file of LINKED_PATHS) {
     const source = path.join(projectRoot, file);
