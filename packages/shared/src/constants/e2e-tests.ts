@@ -1,4 +1,10 @@
 import path from 'node:path';
+import process from 'node:process';
+
+/** A function, not a constant: the Playwright config imports this before loading env. */
+export const getWebBaseUrl = () =>
+  process.env.PLAYWRIGHT_TEST_BASE_URL ??
+  `http://localhost:${process.env.WEB_PORT ?? 3000}`;
 
 export const AUTH_CACHE_DIR = path.join('.playwright', '.cache');
 export const WEB_STORAGE_PATH = path.join(AUTH_CACHE_DIR, 'web-storage.json');

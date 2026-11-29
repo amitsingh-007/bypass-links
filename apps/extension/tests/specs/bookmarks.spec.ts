@@ -14,6 +14,7 @@ import {
   clearSearchInput,
   clickDropdownPersonAndGetName,
   fillSearchInput,
+  getWebBaseUrl,
   openNewPageFromAction,
   routeTrpcProcedure,
   succeedProcedure,
@@ -81,8 +82,7 @@ test.describe('Bookmarks Panel', () => {
       await bookmarks.verifyFolderExists(folderName);
 
       const webPage = await context.newPage();
-      const webUrl =
-        process.env.PLAYWRIGHT_TEST_BASE_URL ?? 'http://localhost:3000';
+      const webUrl = getWebBaseUrl();
       await webPage.goto(`${webUrl}/persons-panel`);
       // Seed once so reloads must retain the extension's exact saved bytes.
       await webPage.localStorage.setItem(

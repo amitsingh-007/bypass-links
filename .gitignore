@@ -3,6 +3,7 @@
 **/.DS_Store
 **/.turbo
 **/.env
+.env.local
 .playwright/
 **/tsconfig*.tsbuildinfo
 apps/web/.next/
