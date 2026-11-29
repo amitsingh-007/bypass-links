@@ -5,5 +5,5 @@
 
 @theme inline {
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --max-width-panel: 800px;
+  --max-width-panel: var(--panel-width);
 }

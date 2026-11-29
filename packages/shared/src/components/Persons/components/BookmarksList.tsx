@@ -13,6 +13,7 @@ import { BookEditIcon } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { useState } from 'react';
 
+import { PANEL_WIDTH } from '../../../constants';
 import Bookmark from '../../Bookmarks/components/Bookmark';
 import Header from '../../Header';
 import useTaggedBookmarks from '../hooks/useTaggedBookmarks';
@@ -119,8 +120,9 @@ function BookmarksList({
         data-testid="bookmarks-list-modal"
         className={cn(
           'inset-0! block translate-0! overflow-y-auto rounded-none p-0',
-          fullscreen ? 'mx-auto max-w-[800px]!' : 'max-w-none!'
+          fullscreen ? 'mx-auto max-w-(--panel-width)!' : 'max-w-none!'
         )}
+        style={{ '--panel-width': `${PANEL_WIDTH}px` }}
         showCloseButton={false}
       >
         <DialogHeader>
@@ -129,7 +131,9 @@ function BookmarksList({
         {fullscreen ? (
           renderContent()
         ) : (
-          <div className="mx-auto max-w-[800px] px-0">{renderContent()}</div>
+          <div className="mx-auto max-w-(--panel-width) px-0">
+            {renderContent()}
+          </div>
         )}
       </DialogContent>
     </Dialog>
