@@ -38,8 +38,7 @@ export class PersonsPanel extends PersonsPanelBase {
     const modal = this.getBookmarksDialog();
     await modal
       .locator('[data-testid="bookmarks-loading"]')
-      .waitFor({ state: 'hidden' })
-      .catch(() => null);
+      .waitFor({ state: 'hidden' });
     await Promise.race([
       modal
         .locator('[data-testid^="bookmark-item-"]')
