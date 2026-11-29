@@ -9,7 +9,12 @@
     ".oxfmtrc.json"
   ],
   "globalEnv": ["NEXT_PUBLIC_*", "FIREBASE_*", "GITHUB_TOKEN", "COVERAGE"],
-  "globalPassThroughEnv": ["COREPACK_HOME", "ENABLE_EXPERIMENTAL_COREPACK"],
+  "globalPassThroughEnv": [
+    "COREPACK_HOME",
+    "ENABLE_EXPERIMENTAL_COREPACK",
+    "PORT",
+    "WXT_PORT"
+  ],
   "tasks": {
     "build": {
       "dependsOn": ["//#lint:ci", "//#typecheck"],
