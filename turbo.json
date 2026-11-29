@@ -12,7 +12,7 @@
   "globalPassThroughEnv": [
     "COREPACK_HOME",
     "ENABLE_EXPERIMENTAL_COREPACK",
-    "PORT",
+    "WEB_PORT",
     "WXT_PORT"
   ],
   "tasks": {

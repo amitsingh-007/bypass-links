@@ -19,7 +19,11 @@ export default defineConfig({
   // Own dir so a coverage build never overwrites the released one
   ...(isCoverageBuild && { outDir: '.output-coverage' }),
   dev: {
-    server: { port: Number(process.env.WXT_PORT ?? 3001), strictPort: true },
+    // Strict only in worktrees, where drifting could take another worktree's port.
+    server: {
+      port: Number(process.env.WXT_PORT ?? 3001),
+      strictPort: process.env.WXT_PORT !== undefined,
+    },
   },
   webExt: { disabled: true },
   zip: {
