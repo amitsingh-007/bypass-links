@@ -28,6 +28,7 @@ interface ProfileOptions {
   keepPendingFlags?: boolean;
 }
 
+/** Must name every remote write a signed-in profile can make, or it escapes the guard. */
 const ACCOUNT_WRITES = [
   'bookmarkAndPersonSave',
   'redirectionsPost',
