@@ -404,6 +404,7 @@ test.describe('Bookmarks Panel', () => {
     bookmarksPage,
   }) => {
     const panel = new BookmarksPanel(bookmarksPage);
+    await panel.ensureAtRoot();
     const dropdown = await panel.hoverAvatar();
 
     const personName = await clickDropdownPersonAndGetName(dropdown);
