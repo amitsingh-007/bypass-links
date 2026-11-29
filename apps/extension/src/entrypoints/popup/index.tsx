@@ -12,8 +12,14 @@ import Global from './components/Global';
 import PopupRoutes from './components/PopupRoutes';
 import DynamicProvider from './provider/DynamicProvider';
 
-function App() {
-  return (
+if (browser.extension.getViews({ type: 'popup' }).includes(window)) {
+  document.documentElement.classList.add('popup');
+}
+
+const container = document.getElementById('root');
+if (container) {
+  // No component in the entry: plugin-react's refresh self-import would re-run it after a CSS change, rendering twice.
+  createRoot(container).render(
     <StrictMode>
       <SWRConfig value={extSwrConfig}>
         <TooltipProvider>
@@ -25,14 +31,4 @@ function App() {
       </SWRConfig>
     </StrictMode>
   );
-}
-
-if (browser.extension.getViews({ type: 'popup' }).includes(window)) {
-  document.documentElement.classList.add('popup');
-}
-
-const container = document.getElementById('root');
-if (container) {
-  const root = createRoot(container);
-  root.render(<App />);
 }

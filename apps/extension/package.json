@@ -1,6 +1,6 @@
 {
   "name": "@bypass/extension",
-  "version": "25.23.0",
+  "version": "25.24.0",
   "private": true,
   "description": "Bypass links from various sites to required links, with added functionality of Bookmarks Manager, Tagging Panel.",
   "type": "module",
@@ -38,6 +38,7 @@
     "@playwright/test": "catalog:",
     "@rolldown/plugin-babel": "catalog:",
     "@tailwindcss/vite": "catalog:",
+    "@tanstack/redact": "catalog:",
     "@types/chrome": "catalog:",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
