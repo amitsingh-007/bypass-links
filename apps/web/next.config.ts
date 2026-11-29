@@ -1,5 +1,6 @@
 import { loadRootEnv } from '@bypass/configs/env';
 import { getFirebaseAuthHelperUrl } from '@bypass/configs/firebase.config';
+import { withRedact } from '@tanstack/redact/next';
 import { type NextConfig } from 'next';
 
 loadRootEnv();
@@ -43,4 +44,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default withRedact(nextConfig);

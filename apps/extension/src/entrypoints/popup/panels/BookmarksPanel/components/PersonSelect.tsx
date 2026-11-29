@@ -126,25 +126,28 @@ function PersonSelect({ value, onChange }: PersonSelectProps) {
           }}
         >
           <ComboboxChips className="w-full" data-testid="person-select">
-            {selectedPersons.map((person) => (
-              <ComboboxChip
-                key={person.value}
-                data-testid={`person-chip-${person.label}`}
-              >
-                <div className="flex items-center gap-1">
-                  <Avatar size="sm" className="size-5!">
-                    <AvatarImage src={person.image} alt={person.label} />
-                    <AvatarFallback>
-                      <HugeiconsIcon
-                        icon={UserWarning03Icon}
-                        className="size-3"
-                      />
-                    </AvatarFallback>
-                  </Avatar>
-                  <span className="truncate">{person.label}</span>
-                </div>
-              </ComboboxChip>
-            ))}
+            {/* TODO: Remove the wrapper once TanStack Redact stops detaching the focused input when chips are added before it; the lost focus lets Escape close the dialog (#4420). */}
+            <div className="contents">
+              {selectedPersons.map((person) => (
+                <ComboboxChip
+                  key={person.value}
+                  data-testid={`person-chip-${person.label}`}
+                >
+                  <div className="flex items-center gap-1">
+                    <Avatar size="sm" className="size-5!">
+                      <AvatarImage src={person.image} alt={person.label} />
+                      <AvatarFallback>
+                        <HugeiconsIcon
+                          icon={UserWarning03Icon}
+                          className="size-3"
+                        />
+                      </AvatarFallback>
+                    </Avatar>
+                    <span className="truncate">{person.label}</span>
+                  </div>
+                </ComboboxChip>
+              ))}
+            </div>
             <ComboboxChipsInput
               placeholder="Search persons..."
               value={searchQuery}
