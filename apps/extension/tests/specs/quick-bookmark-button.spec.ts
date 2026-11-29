@@ -45,15 +45,7 @@ test.describe('Signed In', () => {
 
     await homeExpect(dialog).toBeHidden();
 
-    const bottomSaveButton = homePage
-      .getByRole('button')
-      .filter({ hasText: 'Save' });
-    const saveButtons = await bottomSaveButton.count();
-    await homePage
-      .getByRole('button')
-      .filter({ hasText: 'Save' })
-      .nth(saveButtons - 1)
-      .click();
+    await new BookmarksPanel(homePage).clickSaveButton();
 
     await homePage.goto(POPUP_HOMEPAGE);
     await homePage.waitForLoadState('domcontentloaded');
@@ -89,15 +81,7 @@ test.describe('Signed In', () => {
 
     await homeExpect(editDialog).toBeHidden();
 
-    const persistSaveButton = homePage
-      .getByRole('button')
-      .filter({ hasText: 'Save' });
-    const saveButtonsAfterDelete = await persistSaveButton.count();
-    await homePage
-      .getByRole('button')
-      .filter({ hasText: 'Save' })
-      .nth(saveButtonsAfterDelete - 1)
-      .click();
+    await new BookmarksPanel(homePage).clickSaveButton();
 
     await homePage.goto(POPUP_HOMEPAGE);
     await homePage.waitForLoadState('domcontentloaded');
