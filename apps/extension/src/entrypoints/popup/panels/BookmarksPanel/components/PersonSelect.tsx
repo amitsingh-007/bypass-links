@@ -127,7 +127,7 @@ function PersonSelect({ value, onChange }: PersonSelectProps) {
         >
           <ComboboxChips className="w-full" data-testid="person-select">
             {/* TODO: Remove the wrapper once TanStack Redact stops detaching the focused input when chips are added before it; the lost focus lets Escape close the dialog (#4420). */}
-            <span className="contents">
+            <div className="contents">
               {selectedPersons.map((person) => (
                 <ComboboxChip
                   key={person.value}
@@ -147,7 +147,7 @@ function PersonSelect({ value, onChange }: PersonSelectProps) {
                   </div>
                 </ComboboxChip>
               ))}
-            </span>
+            </div>
             <ComboboxChipsInput
               placeholder="Search persons..."
               value={searchQuery}
