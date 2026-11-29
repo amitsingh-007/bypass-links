@@ -2,7 +2,12 @@
   "$schema": "https://turbo.build/schema.json",
   "noUpdateNotifier": true,
   "cacheMaxAge": "7d",
-  "globalDependencies": [".env", ".oxlintrc.json", ".oxfmtrc.json"],
+  "globalDependencies": [
+    ".env",
+    ".env.local",
+    ".oxlintrc.json",
+    ".oxfmtrc.json"
+  ],
   "globalEnv": ["NEXT_PUBLIC_*", "FIREBASE_*", "GITHUB_TOKEN", "COVERAGE"],
   "globalPassThroughEnv": ["COREPACK_HOME", "ENABLE_EXPERIMENTAL_COREPACK"],
   "tasks": {

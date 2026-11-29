@@ -1,11 +1,14 @@
 import path from 'node:path';
 
+import { loadRootEnv } from '@bypass/configs/env';
 import babel from '@rolldown/plugin-babel';
 import tailwindcss from '@tailwindcss/vite';
 import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import { defineConfig } from 'wxt';
 
 import { devManifest, prodOAuth2 } from './src/constants/manifest';
+
+loadRootEnv();
 
 const envDir = path.resolve(import.meta.dirname, '../..');
 
@@ -16,7 +19,7 @@ export default defineConfig({
   // Own dir so a coverage build never overwrites the released one
   ...(isCoverageBuild && { outDir: '.output-coverage' }),
   dev: {
-    server: { port: 3001 },
+    server: { port: Number(process.env.WXT_PORT ?? 3001), strictPort: true },
   },
   webExt: { disabled: true },
   zip: {

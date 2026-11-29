@@ -1,8 +1,8 @@
 import fs from 'node:fs';
-import process from 'node:process';
 
 import {
   AUTH_CACHE_DIR,
+  getWebBaseUrl,
   instrumentContext,
   TEST_TIMEOUTS,
   WEB_STORAGE_PATH,
@@ -22,8 +22,7 @@ setup('authenticate and cache web storage', async ({ browser }) => {
   await useTestCredentials(context);
 
   const page = await context.newPage();
-  const webUrl =
-    process.env.PLAYWRIGHT_TEST_BASE_URL ?? 'http://localhost:3000';
+  const webUrl = getWebBaseUrl();
 
   await page.goto(`${webUrl}/web-ext`, { waitUntil: 'networkidle' });
 

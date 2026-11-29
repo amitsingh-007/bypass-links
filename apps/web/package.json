@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "next build",
-    "dev": "next dev",
+    "dev": "node --env-file-if-exists=../../.env.local node_modules/next/dist/bin/next dev",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
