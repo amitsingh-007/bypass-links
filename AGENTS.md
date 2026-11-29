@@ -54,7 +54,7 @@ This is a **Turbo + pnpm monorepo** with the following structure:
 
 ## Build System and CI
 
-Turbo's `build` task depends on `//#lint:ci` and `//#typecheck` in `turbo.json`. The root `typecheck` covers root files and `scripts/` only; workspace typechecks run through `pnpm typecheck:all`. `packages/ui` is excluded from oxlint and oxfmt and has no `typecheck` script.
+Turbo's `build` task depends on `//#lint:ci` and `//#typecheck` in `turbo.json`. The root `typecheck` covers root files, `tests/`, and `scripts/` only; workspace typechecks run through `pnpm typecheck:all`. `packages/ui` is excluded from oxlint and oxfmt and has no `typecheck` script.
 
 - `build.yml` (branch pushes): `pnpm build` only. **PR CI does not run E2E.**
 - `release.yml` (main): preview deploy → E2E → production deploy
