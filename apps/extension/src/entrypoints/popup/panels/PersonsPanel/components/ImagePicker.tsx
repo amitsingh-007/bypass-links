@@ -47,7 +47,6 @@ function ImagePicker({ uid, isOpen, onDialogClose, handleImageSave }: Props) {
 
   const handleImagePaste: ClipboardEventHandler<HTMLInputElement> = (e) => {
     const { items } = e.clipboardData;
-    // First check for image files
     for (const item of items) {
       const isImageType = item.type.includes('image/');
       if (!isImageType) {
@@ -62,7 +61,6 @@ function ImagePicker({ uid, isOpen, onDialogClose, handleImageSave }: Props) {
       setInputOrFileValue(imageFile);
       return;
     }
-    // If no image file, try to get text/URL
     const textData = e.clipboardData.getData('text');
     if (textData) {
       e.preventDefault();

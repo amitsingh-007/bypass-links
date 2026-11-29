@@ -11,6 +11,8 @@ import { type IPerson } from '../interfaces/persons';
 import { getColumnCount } from '../utils';
 import BookmarksList from './BookmarksList';
 
+const SCROLLBAR_WIDTH_PX = 12;
+
 interface Props {
   persons: IPerson[];
   queryString: string;
@@ -43,7 +45,7 @@ function PersonsInner({
   const isMobile = useIsMobile();
   const columnCount = getColumnCount(isMobile);
   const rowCount = Math.ceil(persons.length / columnCount);
-  const columnDimension = (bodyWidth - 12) / columnCount; // Adjust scrollbar width
+  const columnDimension = (bodyWidth - SCROLLBAR_WIDTH_PX) / columnCount;
   const rowDimension = columnDimension + (isMobile ? 20 : 2);
   // oxlint-disable-next-line react/incompatible-library
   const rowVirtualizer = useVirtualizer({

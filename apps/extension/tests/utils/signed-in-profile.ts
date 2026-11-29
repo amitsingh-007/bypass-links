@@ -28,7 +28,6 @@ interface ProfileOptions {
   keepPendingFlags?: boolean;
 }
 
-/** Every remote write a signed-in profile can make. */
 const ACCOUNT_WRITES = [
   'bookmarkAndPersonSave',
   'redirectionsPost',

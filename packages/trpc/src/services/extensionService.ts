@@ -5,7 +5,6 @@ import { getAssetsByReleaseId, getLatestRelease } from './githubService';
 
 const ONE_MONTH_IN_SEC = 30 * 24 * 60 * 60;
 
-// Assets are named chrome-bypass-links-<version>.zip
 const getVersionFromFileName = (fileName: string) =>
   /bypass-links-(.+)\.zip$/.exec(fileName)?.[1] ?? '';
 
