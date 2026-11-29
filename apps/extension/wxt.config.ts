@@ -3,6 +3,7 @@ import path from 'node:path';
 import { loadRootEnv } from '@bypass/configs/env';
 import babel from '@rolldown/plugin-babel';
 import tailwindcss from '@tailwindcss/vite';
+import { redact } from '@tanstack/redact/vite';
 import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import { defineConfig } from 'wxt';
 
@@ -43,6 +44,7 @@ export default defineConfig({
         babel({
           presets: [reactCompilerPreset()],
         }),
+        redact({ preset: 'full' }),
         tailwindcss(),
       ],
       build: {

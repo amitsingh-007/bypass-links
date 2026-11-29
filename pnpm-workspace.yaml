@@ -34,6 +34,7 @@ catalog:
   '@tailwindcss/vite': 4.3.3
   '@tanstack/react-form': 1.33.5
   '@tanstack/react-virtual': 3.14.23
+  '@tanstack/redact': 0.3.1
   '@total-typescript/ts-reset': 0.6.1
   '@trpc/client': 11.22.1
   '@trpc/server': 11.22.1
