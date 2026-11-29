@@ -122,19 +122,22 @@ function Persons(props: Props) {
   return (
     <ScrollArea viewportRef={setScrollElement} className="size-full">
       {/* pr-2.5 matches the ScrollArea's overlay scrollbar width (w-2.5) */}
-      <div ref={contentRef} className="pr-2.5 pl-1.5">
-        {contentWidth > 0 && (
-          <PersonsInner
-            {...props}
-            contentWidth={contentWidth}
-            scrollElement={scrollElement}
-            personToOpen={personToOpen}
-            personToOpenImage={
-              personToOpen ? (imageUrls[personToOpen.uid] ?? '') : ''
-            }
-            imageUrls={imageUrls}
-          />
-        )}
+      <div className="pr-2.5 pl-1.5">
+        {/* Unpadded, because useElementSize measures the border box */}
+        <div ref={contentRef}>
+          {contentWidth > 0 && (
+            <PersonsInner
+              {...props}
+              contentWidth={contentWidth}
+              scrollElement={scrollElement}
+              personToOpen={personToOpen}
+              personToOpenImage={
+                personToOpen ? (imageUrls[personToOpen.uid] ?? '') : ''
+              }
+              imageUrls={imageUrls}
+            />
+          )}
+        </div>
       </div>
     </ScrollArea>
   );
