@@ -90,8 +90,8 @@ export default defineBackground({
       onPageLoad(tabId, changeInfo?.url ?? '')
     );
 
-    // Registered once, not per reload: the old nested listener was neither
-    // tab-filtered nor reliably removed. frameId 0 keeps subframes from eating it.
+    // Registered once at the top level, not per reload; frameId 0 keeps
+    // subframes from eating it.
     const reloadingTabIds = new Set<number>();
     const clearReloading = ({
       tabId,

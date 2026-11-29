@@ -27,8 +27,7 @@ export const getPopupUrl = (extensionId: string) =>
 
 /**
  * Coverage is wired up here rather than by callers: it has to be in place
- * before the first page opens, and the callers that had to remember it had
- * already forgotten, silently dropping everything the auth setup covers.
+ * before the first page opens.
  */
 export const launchExtensionContext = async (userDataDir: string) => {
   const extensionPath = getExtensionPath();
@@ -85,7 +84,6 @@ const createTempProfileContext = async ({
   }
 };
 
-/** Runs `fn` against a fresh temp-profile context, always cleaning up after. */
 export const withTempProfileContext = async <T>(
   options: TempProfileOptions,
   fn: (context: BrowserContext) => Promise<T>
@@ -172,7 +170,6 @@ interface SharedExtensionWorkerFixtures {
   sharedExtensionId: string;
 }
 
-/** Worker-scoped extension env shared by every panel fixture. */
 export const sharedExtensionTest = base.extend<
   { context: BrowserContext },
   SharedExtensionWorkerFixtures

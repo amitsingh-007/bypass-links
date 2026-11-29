@@ -40,13 +40,11 @@ test.describe('Signed In', () => {
     const titleInput = dialog.getByPlaceholder('Enter bookmark title');
     await titleInput.fill(TEST_BOOKMARK_TITLE);
 
-    // Save the bookmark (saves to in-memory state)
     const saveButton = dialog.getByRole('button', { name: 'Save' });
     await saveButton.click();
 
     await homeExpect(dialog).toBeHidden();
 
-    // Click the bottom Save button to persist to storage
     const bottomSaveButton = homePage
       .getByRole('button')
       .filter({ hasText: 'Save' });
@@ -91,7 +89,6 @@ test.describe('Signed In', () => {
 
     await homeExpect(editDialog).toBeHidden();
 
-    // Click the bottom Save button to persist deletion to storage
     const persistSaveButton = homePage
       .getByRole('button')
       .filter({ hasText: 'Save' });
