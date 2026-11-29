@@ -2,7 +2,7 @@ import path from 'node:path';
 import process from 'node:process';
 
 import { loadRootEnv } from '@bypass/configs/env';
-import { WEB_STORAGE_PATH } from '@bypass/shared/tests';
+import { getWebBaseUrl, WEB_STORAGE_PATH } from '@bypass/shared/tests';
 import { defineConfig } from '@playwright/test';
 
 loadRootEnv();
@@ -47,7 +47,7 @@ const config = defineConfig({
       testDir: './apps/web/tests/specs',
       dependencies: ['auth-setup'],
       use: {
-        baseURL: ciBaseUrl ?? 'http://localhost:3000',
+        baseURL: getWebBaseUrl(),
         storageState: WEB_STORAGE_PATH,
       },
     },
