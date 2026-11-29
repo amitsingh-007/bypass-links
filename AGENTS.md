@@ -137,7 +137,7 @@ pnpm format:check
 pnpm typecheck:all
 ```
 
-Optionally, run E2E tests only when the user explicitly asks, or when the changes affect behavior covered by E2E tests:
+Run E2E tests when the user asks, or when the changes affect behavior covered by E2E tests:
 
 ```bash
 pnpm e2e <relative-filepath>
