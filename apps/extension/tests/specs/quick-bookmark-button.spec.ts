@@ -40,22 +40,12 @@ test.describe('Signed In', () => {
     const titleInput = dialog.getByPlaceholder('Enter bookmark title');
     await titleInput.fill(TEST_BOOKMARK_TITLE);
 
-    // Save the bookmark (saves to in-memory state)
     const saveButton = dialog.getByRole('button', { name: 'Save' });
     await saveButton.click();
 
     await homeExpect(dialog).toBeHidden();
 
-    // Click the bottom Save button to persist to storage
-    const bottomSaveButton = homePage
-      .getByRole('button')
-      .filter({ hasText: 'Save' });
-    const saveButtons = await bottomSaveButton.count();
-    await homePage
-      .getByRole('button')
-      .filter({ hasText: 'Save' })
-      .nth(saveButtons - 1)
-      .click();
+    await new BookmarksPanel(homePage).clickSaveButton();
 
     await homePage.goto(POPUP_HOMEPAGE);
     await homePage.waitForLoadState('domcontentloaded');
@@ -91,16 +81,7 @@ test.describe('Signed In', () => {
 
     await homeExpect(editDialog).toBeHidden();
 
-    // Click the bottom Save button to persist deletion to storage
-    const persistSaveButton = homePage
-      .getByRole('button')
-      .filter({ hasText: 'Save' });
-    const saveButtonsAfterDelete = await persistSaveButton.count();
-    await homePage
-      .getByRole('button')
-      .filter({ hasText: 'Save' })
-      .nth(saveButtonsAfterDelete - 1)
-      .click();
+    await new BookmarksPanel(homePage).clickSaveButton();
 
     await homePage.goto(POPUP_HOMEPAGE);
     await homePage.waitForLoadState('domcontentloaded');

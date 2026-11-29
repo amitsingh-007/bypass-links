@@ -2,7 +2,6 @@ import { expect, type Page } from '@playwright/test';
 
 import { getNumericBadgeValue } from './test-helpers';
 
-/** Locators and checks shared by the extension and web bookmarks panels. */
 export class BookmarksPanelBase {
   constructor(readonly page: Page) {}
 
@@ -113,7 +112,6 @@ export class BookmarksPanelBase {
   }
 }
 
-/** Locators and checks shared by the extension and web persons panels. */
 export class PersonsPanelBase {
   constructor(readonly page: Page) {}
 

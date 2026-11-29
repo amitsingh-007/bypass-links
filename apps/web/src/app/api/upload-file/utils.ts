@@ -8,10 +8,10 @@ const getCompressedImage = async (buffer: Buffer, fileSize: number) => {
     .toBuffer();
 };
 
-const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 MB
+const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024;
 
 export const validateAndProccessFile = async (file: File) => {
-  if (file.size > MAX_FILE_SIZE) {
+  if (file.size > MAX_FILE_SIZE_BYTES) {
     return null;
   }
 

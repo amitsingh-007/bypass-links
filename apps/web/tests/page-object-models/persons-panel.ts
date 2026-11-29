@@ -38,8 +38,7 @@ export class PersonsPanel extends PersonsPanelBase {
     const modal = this.getBookmarksDialog();
     await modal
       .locator('[data-testid="bookmarks-loading"]')
-      .waitFor({ state: 'hidden' })
-      .catch(() => null); // Loading indicator may not appear if loading is fast
+      .waitFor({ state: 'hidden' });
     await Promise.race([
       modal
         .locator('[data-testid^="bookmark-item-"]')
@@ -79,7 +78,6 @@ export class PersonsPanel extends PersonsPanelBase {
 
   async verifyModalVisible() {
     await expect(this.getBookmarksDialog()).toBeVisible();
-    // Back button only renders while the modal is open
     const backButton = this.getBookmarksDialog().getByRole('button', {
       name: 'Back',
     });
@@ -91,7 +89,6 @@ export class PersonsPanel extends PersonsPanelBase {
   }
 
   getFolderBadges(): Locator {
-    // Folder-name badges, not the person bookmark count badge
     const modal = this.getBookmarksDialog();
     return modal.getByTestId('folder-name-badge');
   }

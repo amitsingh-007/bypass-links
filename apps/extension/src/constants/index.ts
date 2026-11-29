@@ -1,10 +1,12 @@
+import { PANEL_WIDTH } from '@bypass/shared';
+
 export enum EExtensionState {
   ACTIVE = 'active',
   INACTIVE = 'inactive',
 }
 
 export const MAX_PANEL_SIZE = {
-  WIDTH: 800,
+  WIDTH: PANEL_WIDTH,
   HEIGHT: 600,
 };
 

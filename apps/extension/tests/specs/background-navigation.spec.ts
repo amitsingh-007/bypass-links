@@ -498,7 +498,7 @@ test.describe.serial('Background Service Worker Navigation', () => {
       'file:///tmp/bypass-links-test.html',
     ];
 
-    // Closing a tab mid-fetch used to hang this test; the worker only needs the url
+    // Stubbed so a tab closing mid-fetch cannot hang; the worker only needs the url
     await sharedBackground.context.route(`${storeUrl}/**`, emptyPageRoute);
     try {
       for (const invalidUrl of invalidUrls) {

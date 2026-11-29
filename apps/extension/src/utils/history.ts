@@ -1,6 +1,6 @@
 import { historyStartTimeItem } from '@/storage/items';
 
-const THIRTY_SECONDS = 30 * 1000; // In milliseconds
+const THIRTY_SECONDS_MS = 30 * 1000;
 let pendingStop: Promise<void> | undefined;
 
 const isHistoryAlreadyActive = async () => {
@@ -13,7 +13,7 @@ export const startHistoryWatch = async () => {
   if (await isHistoryAlreadyActive()) {
     return;
   }
-  await historyStartTimeItem.setValue(Date.now() - THIRTY_SECONDS);
+  await historyStartTimeItem.setValue(Date.now() - THIRTY_SECONDS_MS);
 };
 
 export const stopHistoryWatch = () => {

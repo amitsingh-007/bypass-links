@@ -1,3 +1,4 @@
+import { PANEL_WIDTH } from '@bypass/shared';
 import { cn } from '@bypass/ui/lib/utils';
 import { type ReactNode } from 'react';
 
@@ -13,7 +14,10 @@ export const metadata = ROOT_METADATA;
 function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en" className={cn('dark', manrope.variable)}>
-      <body className="font-sans">
+      <body
+        className="font-sans"
+        style={{ '--panel-width': `${PANEL_WIDTH}px` }}
+      >
         <AppProviders>{children}</AppProviders>
       </body>
     </html>

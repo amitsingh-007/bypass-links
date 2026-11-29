@@ -51,7 +51,6 @@ const config = defineConfig({
         storageState: WEB_STORAGE_PATH,
       },
     },
-    /** Each spec file gets an isolated copy of the authenticated Chrome profile. */
     {
       name: '@bypass/extension',
       testDir: './apps/extension/tests/specs',
