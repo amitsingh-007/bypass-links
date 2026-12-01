@@ -28,7 +28,7 @@ catalog:
   '@mantine/hooks': 9.8.2
   '@octokit/rest': 22.0.1
   '@playwright/test': 1.65.1
-  '@rolldown/plugin-babel': 0.2.4
+  '@rolldown/plugin-babel': 0.3.2
   '@shadcn/lint': 0.2.5
   '@tailwindcss/postcss': 4.3.5
   '@tailwindcss/vite': 4.3.5
