@@ -177,8 +177,8 @@ catalogs:
       specifier: 1.1.10
       version: 1.1.10
     '@mantine/hooks':
-      specifier: 9.7.4
-      version: 9.7.4
+      specifier: 9.8.2
+      version: 9.8.2
     '@octokit/rest':
       specifier: 22.0.1
       version: 22.0.1
@@ -408,7 +408,7 @@ importers:
         version: 1.1.10(react@19.3.1)
       '@mantine/hooks':
         specifier: 'catalog:'
-        version: 9.7.4(react@19.3.1)
+        version: 9.8.2(react@19.3.1)
       '@tanstack/react-form':
         specifier: 'catalog:'
         version: 1.33.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -602,7 +602,7 @@ importers:
         version: 1.1.10(react@19.3.1)
       '@mantine/hooks':
         specifier: 'catalog:'
-        version: 9.7.4(react@19.3.1)
+        version: 9.8.2(react@19.3.1)
       '@tanstack/react-virtual':
         specifier: 'catalog:'
         version: 3.14.23(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -1658,8 +1658,8 @@ packages:
   '@js-sdsl/ordered-map@4.4.2':
     resolution: {integrity: sha512-iUKgm52T8HOE/makSxjqoWhe95ZJA1/G1sYsGev2JDKUSS14KAgg1LHb+Ba+IPow0xflbnSkOsZcO08C7w1gYw==}
 
-  '@mantine/hooks@9.7.4':
-    resolution: {integrity: sha512-j6Xf9Sc1fhhGEKXg6BZA2geyP/Czqvo6Rsi0IduOCWgwl/MAAJbKRjRc7xe2+9vePLdfqLZqRIAOY5rta88uNA==}
+  '@mantine/hooks@9.8.2':
+    resolution: {integrity: sha512-BZa+6fLEvAxaos2qInPZfNzq0k1WSIIkHA3CdD4quozJhmp7Kt1KE05YAkVPNrPisCx3c5YgmkRqtu9NcRegCw==}
     peerDependencies:
       react: ^19.2.0
 
@@ -7151,7 +7151,7 @@ snapshots:
   '@js-sdsl/ordered-map@4.4.2':
     optional: true
 
-  '@mantine/hooks@9.7.4(react@19.3.1)':
+  '@mantine/hooks@9.8.2(react@19.3.1)':
     dependencies:
       react: 19.3.1
 
