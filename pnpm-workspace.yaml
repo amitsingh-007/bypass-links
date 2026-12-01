@@ -60,7 +60,7 @@ catalog:
   oxlint: 1.90.0
   p-limit: 7.3.3
   oxlint-tailwindcss: 1.17.2
-  oxlint-tsgolint: 7.0.2005
+  oxlint-tsgolint: 7.0.2009
   react: 19.3.1
   react-avatar-editor: 16.0.0
   react-dom: 19.3.1
