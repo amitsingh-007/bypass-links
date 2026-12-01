@@ -189,8 +189,8 @@ catalogs:
       specifier: 0.2.4
       version: 0.2.4
     '@shadcn/lint':
-      specifier: 0.2.3
-      version: 0.2.3
+      specifier: 0.2.5
+      version: 0.2.5
     '@tailwindcss/postcss':
       specifier: 4.3.3
       version: 4.3.3
@@ -357,7 +357,7 @@ importers:
         version: 1.64.1
       '@shadcn/lint':
         specifier: 'catalog:'
-        version: 0.2.3
+        version: 0.2.5
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.6
@@ -2806,8 +2806,8 @@ packages:
   '@sec-ant/readable-stream@0.4.1':
     resolution: {integrity: sha512-831qok9r2t8AlxLko40y2ebgSDhenenCatLVeW/uBtnHPyhHOvG0C7TvfgecV+wHzIm5KUICgzmVpWS+IMEAeg==}
 
-  '@shadcn/lint@0.2.3':
-    resolution: {integrity: sha512-N/eAXidyPYXpbUOzPCf6uX5UN/hhObMZbrURrHe71CLNvPio78agqBt4EW/V89KQyS1NTxXcqMsNfiLxsBh8sA==}
+  '@shadcn/lint@0.2.5':
+    resolution: {integrity: sha512-2ufiTztq5oz5vVLNg5lopa240S1iHdLnYL7hEu/7WhPhT8UEFZXK7+IlrGzhvdRXVnmMStYUCKdBPzmZwH1+8Q==}
     engines: {node: '>=20.19'}
     peerDependencies:
       '@typescript-eslint/parser': '>=8.40.0'
@@ -7813,7 +7813,7 @@ snapshots:
 
   '@sec-ant/readable-stream@0.4.1': {}
 
-  '@shadcn/lint@0.2.3':
+  '@shadcn/lint@0.2.5':
     dependencies:
       '@eslint/core': 0.17.0
       cn: 0.4.0
