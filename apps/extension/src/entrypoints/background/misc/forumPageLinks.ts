@@ -46,7 +46,7 @@ const getForum_3_LinksFunc = () => {
 
 const getForum_4_LinksFunc = () => {
   const unreadPosts = document.querySelectorAll<HTMLAnchorElement>(
-    'div.tthumb_gal_item a.tthumb_grid_unread'
+    '.cForumTopicTable .ipsDataItem_unread .ipsDataItem_icon a'
   );
   return [...unreadPosts].map((a) => a.href);
 };
