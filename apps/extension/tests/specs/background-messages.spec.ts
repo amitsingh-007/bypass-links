@@ -43,14 +43,15 @@ const WATCHED_THREADS_HTML = `
   </div>
 `;
 
-const RECENT_POSTS_HTML = `
-  <ul class="recent-posts">
-    <li class="post-thumb"><a href="/stale"></a></li>
-  </ul>
-  <ul class="recent-posts">
-    <li class="post-thumb"><a href="/recent-1"></a></li>
-    <li class="post-thumb"><a href="/recent-2"></a></li>
-  </ul>
+const MOVIE_GRIDS_HTML = `
+  <div class="pro-movie-grid">
+    <div class="pro-card"><a href="/stale"></a></div>
+  </div>
+  <div class="pro-movie-grid">
+    <div class="pro-card"><a href="/recent-1"></a></div>
+    <a href="/unrelated"></a>
+    <div class="pro-card"><a href="/recent-2"></a></div>
+  </div>
 `;
 
 const GALLERY_HTML = `
@@ -92,9 +93,9 @@ const FORUM_CASES: ForumCase[] = [
     expected: ['/p/last', '/preview/2'],
   },
   {
-    name: 'forum three reads only the newest recent-posts block',
+    name: 'forum three reads only card links in the last movie grid',
     key: 'FORUM_3',
-    html: RECENT_POSTS_HTML,
+    html: MOVIE_GRIDS_HTML,
     expected: ['/recent-1', '/recent-2'],
   },
   {
