@@ -33,3 +33,4 @@ jobs:
           name: chrome-extension-file
           path: ./apps/extension/.output/chrome-bypass-links-*.zip
           include-hidden-files: true
+          if-no-files-found: error

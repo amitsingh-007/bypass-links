@@ -10,6 +10,7 @@ const isDev = process.env.NODE_ENV === 'development';
 const nextConfig: NextConfig = {
   productionBrowserSourceMaps: true,
   cacheComponents: true,
+  partialPrefetching: true,
   reactCompiler: true,
   compiler: {
     removeConsole: isDev ? false : { exclude: ['error'] },
