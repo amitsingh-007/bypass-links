@@ -14,18 +14,6 @@ runs:
       with:
         vercel-token: ${{ inputs.vercel-token }}
 
-    - name: Get Playwright version
-      id: playwright-version
-      shell: bash
-      run: echo "version=$(pnpm playwright --version | awk '{print $2}')" >> "$GITHUB_OUTPUT"
-
-    - name: Cache Playwright binaries
-      uses: actions/cache@v6
-      id: playwright-cache
-      with:
-        path: ~/.cache/ms-playwright
-        key: cache-playwright-chromium-${{ steps.playwright-version.outputs.version }}
-
     - name: Download extension
       uses: actions/download-artifact@v8
       with:
@@ -33,9 +21,8 @@ runs:
         path: ./apps/extension/.output/chrome-mv3/
 
     - name: Install Playwright browsers
-      if: steps.playwright-cache.outputs.cache-hit != 'true'
       shell: bash
-      run: pnpm playwright install --with-deps chromium
+      run: pnpm exec playwright install --with-deps chromium
 
     - name: Run Playwright tests
       shell: bash

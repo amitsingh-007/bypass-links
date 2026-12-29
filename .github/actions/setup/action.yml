@@ -15,4 +15,6 @@ runs:
     - name: Pull environment variables
       if: inputs.vercel-token != ''
       shell: bash
-      run: pnpm vercel env pull .env --yes --environment=preview --token=${{ inputs.vercel-token }}
+      env:
+        VERCEL_TOKEN: ${{ inputs.vercel-token }}
+      run: pnpm exec vercel env pull .env --yes --environment=preview

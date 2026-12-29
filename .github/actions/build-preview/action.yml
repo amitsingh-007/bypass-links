@@ -13,7 +13,7 @@ inputs:
 outputs:
   preview-url:
     description: Preview URL the extension was built against
-    value: ${{ steps.preview-url.outputs.url }}
+    value: ${{ inputs.vercel-url || steps.deploy.outputs.url }}
 runs:
   using: composite
   steps:
@@ -23,23 +23,13 @@ runs:
 
     - name: Deploy Preview (Vercel)
       if: inputs.vercel-url == ''
-      uses: amondnet/vercel-action@v42
-      id: vercel-action
-      env:
-        NPM_CONFIG_FORCE: 'true'
-      with:
-        vercel-token: ${{ inputs.vercel-token }}
-        vercel-org-id: ${{ env.VERCEL_ORG_ID }}
-        vercel-project-id: ${{ env.VERCEL_PROJECT_ID }}
-        github-comment: false
-
-    - name: Set preview URL
-      id: preview-url
+      id: deploy
       shell: bash
       env:
-        VERCEL_INPUT: ${{ inputs.vercel-url }}
-        VERCEL_OUTPUT: ${{ steps.vercel-action.outputs.preview-url }}
-      run: echo "url=${VERCEL_INPUT:-$VERCEL_OUTPUT}" >> "$GITHUB_OUTPUT"
+        VERCEL_TOKEN: ${{ inputs.vercel-token }}
+      run: |
+        url=$(pnpm exec vercel deploy --yes --logs)
+        echo "url=$url" >> "$GITHUB_OUTPUT"
 
     - name: Building release extension
       if: inputs.upload-release == 'true'
@@ -51,23 +41,20 @@ runs:
       uses: actions/upload-artifact@v7
       with:
         name: extension-release
-        path: ./apps/extension/.output
+        path: ./apps/extension/.output/chrome-*.zip
         include-hidden-files: true
-
-    - name: Point extension at the preview deployment
-      shell: bash
-      env:
-        PREVIEW_URL: ${{ steps.preview-url.outputs.url }}
-      run: sed -i "s#^NEXT_PUBLIC_HOST_NAME=.*#NEXT_PUBLIC_HOST_NAME=$PREVIEW_URL#" .env
+        if-no-files-found: error
 
     - name: Building extension for e2e
       shell: bash
       run: pnpm build --filter=@bypass/extension
       env:
         COVERAGE: '1'
+        NEXT_PUBLIC_HOST_NAME: ${{ inputs.vercel-url || steps.deploy.outputs.url }}
 
     - name: Uploading e2e extension
       uses: actions/upload-artifact@v7
       with:
         name: extension-e2e
         path: ./apps/extension/.output-coverage/chrome-mv3
+        if-no-files-found: error
