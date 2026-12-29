@@ -28,8 +28,8 @@ runs:
       env:
         VERCEL_TOKEN: ${{ inputs.vercel-token }}
       run: |
-        pnpm exec vercel deploy --yes --logs --json |
-          jq -er '(.deployment.url // .url // error(.message)) | select(startswith("https://")) | "url=\(.)"' >> "$GITHUB_OUTPUT"
+        url=$(pnpm exec vercel deploy --yes --logs)
+        echo "url=$url" >> "$GITHUB_OUTPUT"
 
     - name: Building release extension
       if: inputs.upload-release == 'true'
