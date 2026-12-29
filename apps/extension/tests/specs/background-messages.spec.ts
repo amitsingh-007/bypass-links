@@ -54,9 +54,19 @@ const MOVIE_GRIDS_HTML = `
   </div>
 `;
 
-const GALLERY_HTML = `
-  <div class="tthumb_gal_item"><a class="tthumb_grid_unread" href="/gal/unread"></a></div>
-  <div class="tthumb_gal_item"><a class="tthumb_grid_read" href="/gal/read-skipped"></a></div>
+const TOPIC_TABLE_HTML = `
+  <ol class="cForumTopicTable">
+    <li class="ipsDataItem ipsDataItem_unread">
+      <span class="ipsDataItem_icon"><a href="/topic/unread"></a></span>
+      <a href="/topic/title"></a>
+    </li>
+    <li class="ipsDataItem">
+      <span class="ipsDataItem_icon"><a href="/topic/read"></a></span>
+    </li>
+  </ol>
+  <div class="ipsDataItem_unread">
+    <span class="ipsDataItem_icon"><a href="/outside-table"></a></span>
+  </div>
 `;
 
 const LINKLESS_ROWS_HTML = `
@@ -99,10 +109,10 @@ const FORUM_CASES: ForumCase[] = [
     expected: ['/recent-1', '/recent-2'],
   },
   {
-    name: 'forum four keeps only unread gallery items',
+    name: 'forum four keeps only icon links for unread topics in the table',
     key: 'FORUM_4',
-    html: GALLERY_HTML,
-    expected: ['/gal/unread'],
+    html: TOPIC_TABLE_HTML,
+    expected: ['/topic/unread'],
   },
   {
     name: 'unread rows carrying no anchor are dropped',
