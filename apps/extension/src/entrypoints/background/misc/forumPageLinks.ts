@@ -31,16 +31,16 @@ const getForum_1_2_WatchedThreadsLinksFunc = () => {
 };
 
 const getForum_3_LinksFunc = () => {
-  const recentPostsNode = [
-    ...document.querySelectorAll<HTMLUListElement>('.recent-posts'),
+  const newReleaseGridNode = [
+    ...document.querySelectorAll<HTMLUListElement>('.pro-movie-grid'),
   ].at(-1);
 
-  if (!recentPostsNode) {
+  if (!newReleaseGridNode) {
     return [];
   }
 
   const recentPostLinks =
-    recentPostsNode.querySelectorAll<HTMLAnchorElement>('.post-thumb > a');
+    newReleaseGridNode.querySelectorAll<HTMLAnchorElement>('.pro-card > a');
   return [...recentPostLinks].map((link) => link.href);
 };
 
