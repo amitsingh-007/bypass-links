@@ -20,8 +20,8 @@ import {
 } from '@bypass/ui';
 import { UserWarning03Icon } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react';
-import { useInputState } from '@mantine/hooks';
-import { useState } from 'react';
+import { useVirtualizer } from '@tanstack/react-virtual';
+import { type Ref, useImperativeHandle, useRef, useState } from 'react';
 
 interface IOptionData {
   label: string;
@@ -76,9 +76,62 @@ function AvatarWithPreview({ person }: AvatarWithPreviewProps) {
   );
 }
 
+interface PersonOptionsProps {
+  persons: IOptionData[];
+  ref: Ref<(index: number) => void>;
+}
+
+function PersonOptions({ persons, ref }: PersonOptionsProps) {
+  const listRef = useRef<HTMLDivElement>(null);
+  // oxlint-disable-next-line react/incompatible-library
+  const virtualizer = useVirtualizer({
+    count: persons.length,
+    getScrollElement: () => listRef.current,
+    estimateSize: () => 32,
+    overscan: 4,
+    paddingStart: 8,
+    paddingEnd: 8,
+    scrollPaddingStart: 8,
+    scrollPaddingEnd: 8,
+    getItemKey: (index) => persons[index].value,
+  });
+  useImperativeHandle(ref, () => virtualizer.scrollToIndex, [virtualizer]);
+
+  return (
+    <ComboboxList ref={listRef} className="max-h-60 py-0">
+      <div
+        className="relative h-(--virtual-height)"
+        style={{ '--virtual-height': `${virtualizer.getTotalSize()}px` }}
+      >
+        {virtualizer.getVirtualItems().map(({ index, key, start, size }) => {
+          const person = persons[index];
+          return (
+            <ComboboxItem
+              key={key}
+              value={person.value}
+              index={index}
+              aria-posinset={index + 1}
+              aria-setsize={persons.length}
+              className="absolute top-(--row-start) h-(--row-height)"
+              style={{
+                '--row-start': `${start}px`,
+                '--row-height': `${size}px`,
+              }}
+            >
+              <AvatarWithPreview person={person} />
+              <span className="truncate">{person.label}</span>
+            </ComboboxItem>
+          );
+        })}
+      </div>
+    </ComboboxList>
+  );
+}
+
 function PersonSelect({ value, onChange }: PersonSelectProps) {
   const [orderByRecency, setOrderByRecency] = useState(true);
-  const [searchQuery, setSearchQuery] = useInputState('');
+  const [searchQuery, setSearchQuery] = useState('');
+  const scrollToIndex = useRef<(index: number) => void>(null);
   const [anchorEl, setAnchorEl] = useState<HTMLDivElement | null>(null);
   const { data: persons } = useOrderedPersons(orderByRecency);
   const imageUrls = usePersonImageMap(persons.map(({ uid }) => uid));
@@ -88,8 +141,6 @@ function PersonSelect({ value, onChange }: PersonSelectProps) {
     value: uid,
     image: imageUrls[uid] ?? '',
   }));
-
-  const toggleOrderByRecency = () => setOrderByRecency((prev) => !prev);
 
   const selectedPersons = personList.filter((p) => value.includes(p.value));
 
@@ -110,20 +161,31 @@ function PersonSelect({ value, onChange }: PersonSelectProps) {
             size="sm"
             aria-label="Sort by recency"
             data-testid="recency-switch"
-            onCheckedChange={toggleOrderByRecency}
+            onCheckedChange={(checked) => {
+              setOrderByRecency(checked);
+              scrollToIndex.current?.(0);
+            }}
           />
         </div>
       </div>
       <div ref={setAnchorEl} className="w-full">
         <Combobox
           multiple
-          value={value}
-          onValueChange={(newValue) => {
-            if (Array.isArray(newValue)) {
-              onChange(newValue);
-              setSearchQuery('');
+          virtualized
+          items={filteredPersonList.map((person) => person.value)}
+          filter={null}
+          inputValue={searchQuery}
+          onInputValueChange={(query) => {
+            setSearchQuery(query);
+            scrollToIndex.current?.(0);
+          }}
+          onItemHighlighted={(_, { index, reason }) => {
+            if (reason !== 'pointer' && index >= 0) {
+              scrollToIndex.current?.(index);
             }
           }}
+          value={value}
+          onValueChange={onChange}
         >
           <ComboboxChips className="w-full" data-testid="person-select">
             {/* TODO: Remove the wrapper once TanStack Redact stops detaching the focused input when chips are added before it; the lost focus lets Escape close the dialog (#4420). */}
@@ -148,24 +210,12 @@ function PersonSelect({ value, onChange }: PersonSelectProps) {
                 </ComboboxChip>
               ))}
             </div>
-            <ComboboxChipsInput
-              placeholder="Search persons..."
-              value={searchQuery}
-              onChange={setSearchQuery}
-            />
+            <ComboboxChipsInput placeholder="Search persons..." />
           </ComboboxChips>
           <ComboboxContent anchor={anchorEl}>
-            <ComboboxList className="max-h-60 py-2">
-              {filteredPersonList.map((person) => (
-                <ComboboxItem key={person.value} value={person.value}>
-                  <div className="flex items-center gap-2">
-                    <AvatarWithPreview person={person} />
-                    <span className="flex-1">{person.label}</span>
-                  </div>
-                </ComboboxItem>
-              ))}
-            </ComboboxList>
-            {!hasResults && (
+            {hasResults ? (
+              <PersonOptions ref={scrollToIndex} persons={filteredPersonList} />
+            ) : (
               <div className="py-2 text-center text-sm text-muted-foreground">
                 No persons found
               </div>
