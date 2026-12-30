@@ -9,7 +9,7 @@ import { PersonsPanel } from '../page-object-models/persons-panel';
 
 test.describe('Persons Panel', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/persons-panel');
+    await page.goto('/web-ext/persons-panel');
     const panel = new PersonsPanel(page);
     await expect(async () => {
       const count = await panel.getHeaderPersonCount();
@@ -167,7 +167,7 @@ test.describe('Persons Panel', () => {
     const panel = new PersonsPanel(page);
     const uid = await panel.getPersonUid(TEST_PERSONS.JOHN_NATHAN);
 
-    await page.goto(`/persons-panel?openBookmarksList=${uid}`);
+    await page.goto(`/web-ext/persons-panel?openBookmarksList=${uid}`);
 
     await panel.verifyModalVisible();
     await panel.verifyPersonNameInBadge(TEST_PERSONS.JOHN_NATHAN);
@@ -178,10 +178,36 @@ test.describe('Persons Panel', () => {
     await panel.verifyPersonNameInBadge(TEST_PERSONS.JOHN_NATHAN);
   });
 
+  test('should walk up to the home page with Back when opened directly', async ({
+    page,
+    context,
+  }) => {
+    const uid = await new PersonsPanel(page).getPersonUid(
+      TEST_PERSONS.JOHN_NATHAN
+    );
+    const directPage = await context.newPage();
+    const panel = new PersonsPanel(directPage);
+    const backButton = directPage.getByRole('button', { name: 'Back' });
+
+    await directPage.goto(`/web-ext/persons-panel?openBookmarksList=${uid}`);
+    await panel.verifyModalVisible();
+
+    await panel.closeModal();
+    await expect(directPage).toHaveURL('/web-ext/persons-panel');
+
+    await backButton.click();
+    await expect(directPage).toHaveURL('/web-ext');
+
+    await backButton.click();
+    await expect(directPage).toHaveURL('/');
+  });
+
   test('should open nobody for an unknown person id', async ({ page }) => {
     const panel = new PersonsPanel(page);
 
-    await page.goto('/persons-panel?openBookmarksList=e2e-unknown-person');
+    await page.goto(
+      '/web-ext/persons-panel?openBookmarksList=e2e-unknown-person'
+    );
 
     await expect(panel.getPersonItems().first()).toBeVisible();
     await panel.verifyModalClosed();

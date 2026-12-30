@@ -1,6 +1,6 @@
 'use client';
 
-import { Header, ROUTES } from '@bypass/shared';
+import { Header, ROUTES, useDynamicContext } from '@bypass/shared';
 import { Button, Spinner } from '@bypass/ui';
 import {
   Bookmark01Icon,
@@ -9,7 +9,6 @@ import {
   UserGroupIcon,
 } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react';
-import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { z } from 'zod/mini';
 
@@ -30,7 +29,7 @@ const testCredentialsSchema = z.object({
 });
 
 export default function Web() {
-  const router = useRouter();
+  const { location } = useDynamicContext();
   const { isLoggedIn } = useUser();
   const { isLoading, preloadData, clearData } = useWebPreload();
   const [shouldPreloadData, setShouldPreloadData] = useState(false);
@@ -116,7 +115,7 @@ export default function Web() {
             className="py-5"
             variant="secondary"
             disabled={!isLoggedIn || isLoading}
-            onClick={() => router.push(ROUTES.BOOKMARK_PANEL)}
+            onClick={() => location.push(ROUTES.BOOKMARK_PANEL)}
           >
             <span className="flex items-center justify-center gap-2 font-semibold">
               Bookmarks Page
@@ -127,7 +126,7 @@ export default function Web() {
             className="py-5"
             variant="secondary"
             disabled={!isLoggedIn || isLoading}
-            onClick={() => router.push(ROUTES.PERSONS_PANEL)}
+            onClick={() => location.push(ROUTES.PERSONS_PANEL)}
           >
             <span className="flex items-center justify-center gap-2 font-semibold">
               Persons Page

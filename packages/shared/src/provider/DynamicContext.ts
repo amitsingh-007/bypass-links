@@ -4,6 +4,7 @@ import { type z } from 'zod/mini';
 interface IDynamicContext {
   location: {
     push: (url: string) => void;
+    back: (fallbackUrl?: string) => void;
   };
   storage: {
     get: <T>(

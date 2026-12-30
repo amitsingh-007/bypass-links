@@ -2,6 +2,7 @@ import { Badge, Button } from '@bypass/ui';
 import { ArrowLeft01Icon } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react';
 
+import { useDynamicContext } from '../provider/DynamicContext';
 import Search from './Search';
 
 interface Props {
@@ -19,12 +20,14 @@ function Header({
   rightContent: RightContent = null,
   onBackClick,
 }: Props) {
+  const { location } = useDynamicContext();
+
   return (
     <header className="flex h-14 shrink-0 items-center justify-between border-b border-border px-2.5">
       <div className="flex items-center gap-2">
         <Button
           variant="outline"
-          onClick={onBackClick ?? (() => window.history.back())}
+          onClick={onBackClick ?? (() => location.back())}
         >
           <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4" />
           Back

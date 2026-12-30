@@ -4,9 +4,11 @@ export const ROOT_VIEWPORT: Viewport = {
   themeColor: '#6d33d2',
 };
 
+export const TITLE_TEMPLATE = 'Bypass Links - %s';
+
 export const ROOT_METADATA: Metadata = {
   title: {
-    template: 'Bypass Links - %s',
+    template: TITLE_TEMPLATE,
     default: 'Bypass Links',
   },
   keywords: ['Bypass Links', 'Bookmarks panel', 'URL shortcuts'],

@@ -35,7 +35,7 @@ const seededUrls = Array.from({ length: SIZE }, (_, index) =>
   })
 );
 
-/** Root holds the whole list, so `/bookmark-panel` opens on it directly. */
+/** Root holds the whole list, so `/web-ext/bookmark-panel` opens on it directly. */
 const seededBookmarks: IBookmarksObj = {
   folderList: {},
   urlList: Object.fromEntries(seededUrls.map((url) => [url.id, url])),
@@ -76,7 +76,7 @@ test.describe('Large web lists', () => {
   });
 
   test('scrolls and searches a large bookmark listing', async ({ page }) => {
-    await page.goto('/bookmark-panel');
+    await page.goto('/web-ext/bookmark-panel');
     const panel = new BookmarksPanel(page);
     await expect.poll(() => panel.getBadgeCount()).toBe(SIZE);
 
@@ -92,7 +92,7 @@ test.describe('Large web lists', () => {
   });
 
   test('scrolls and searches a large persons grid', async ({ page }) => {
-    await page.goto('/persons-panel');
+    await page.goto('/web-ext/persons-panel');
     const panel = new PersonsPanel(page);
     await expect.poll(() => panel.getHeaderPersonCount()).toBe(SIZE);
 
@@ -113,7 +113,7 @@ test.describe('Large web lists', () => {
     test('lays the persons grid out in three columns and still searches it', async ({
       page,
     }) => {
-      await page.goto('/persons-panel');
+      await page.goto('/web-ext/persons-panel');
       const panel = new PersonsPanel(page);
       const countColumns = async () =>
         new Set(
@@ -136,7 +136,7 @@ test.describe('Large web lists', () => {
     test('drops the bookmark header badge and links the titles instead', async ({
       page,
     }) => {
-      await page.goto('/bookmark-panel');
+      await page.goto('/web-ext/bookmark-panel');
       const panel = new BookmarksPanel(page);
       const firstTitle = bookmarkTitle(0);
 
