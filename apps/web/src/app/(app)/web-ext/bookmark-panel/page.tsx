@@ -49,7 +49,7 @@ export default function BookmarksPage() {
   });
 
   return (
-    <div className="max-w-panel mx-auto flex h-screen flex-col px-0">
+    <div className="max-w-panel mx-auto flex h-dvh flex-col px-0">
       <Header
         text={`${folderName} (${contextBookmarks?.length || 0})`}
         onSearchChange={setSearchText}

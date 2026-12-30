@@ -1,5 +1,6 @@
 import { PANEL_WIDTH } from '@bypass/shared';
 import { cn } from '@bypass/ui/lib/utils';
+import NextTopLoader from 'nextjs-toploader';
 import { type ReactNode } from 'react';
 
 import { manrope } from '@app/constants/font';
@@ -18,6 +19,7 @@ function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
         className="font-sans"
         style={{ '--panel-width': `${PANEL_WIDTH}px` }}
       >
+        <NextTopLoader color="var(--primary)" showSpinner={false} />
         <AppProviders>{children}</AppProviders>
       </body>
     </html>

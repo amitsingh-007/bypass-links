@@ -23,6 +23,7 @@
     "firebase": "catalog:",
     "next": "catalog:",
     "next-themes": "catalog:",
+    "nextjs-toploader": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "sharp": "catalog:",

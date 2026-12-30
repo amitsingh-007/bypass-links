@@ -14,6 +14,8 @@ import { HugeiconsIcon } from '@hugeicons/react';
 import { useState } from 'react';
 
 import { PANEL_WIDTH } from '../../../constants';
+import { ROUTES } from '../../../constants/routes';
+import { useDynamicContext } from '../../../provider/DynamicContext';
 import Bookmark from '../../Bookmarks/components/Bookmark';
 import Header from '../../Header';
 import useTaggedBookmarks from '../hooks/useTaggedBookmarks';
@@ -35,6 +37,7 @@ function BookmarksList({
   fullscreen,
   onBookmarkEdit,
 }: Props) {
+  const { location } = useDynamicContext();
   const { data: bookmarks = [], isLoading } = useTaggedBookmarks(
     personToOpen?.uid
   );
@@ -42,9 +45,11 @@ function BookmarksList({
 
   const filteredBookmarks = getFilteredModifiedBookmarks(bookmarks, searchText);
 
+  const closeList = () => location.back(ROUTES.PERSONS_PANEL);
+
   const renderContent = () => (
     <>
-      <div className="sticky top-0 z-10 bg-popover">
+      <div className="sticky top-0 z-10 bg-background">
         <Header
           rightContent={
             <div className="contents max-sm:hidden">
@@ -59,6 +64,7 @@ function BookmarksList({
             </div>
           }
           onSearchChange={setSearchText}
+          onBackClick={closeList}
         />
       </div>
       {isLoading ? (
@@ -114,12 +120,12 @@ function BookmarksList({
   return (
     <Dialog
       open={Boolean(personToOpen)}
-      onOpenChange={(open) => !open && window.history.back()}
+      onOpenChange={(open) => !open && closeList()}
     >
       <DialogContent
         data-testid="bookmarks-list-modal"
         className={cn(
-          'inset-0! block translate-0! overflow-y-auto rounded-none p-0',
+          'inset-0! block translate-0! animate-none! overflow-y-auto rounded-none bg-background p-0',
           fullscreen ? 'mx-auto max-w-(--panel-width)!' : 'max-w-none!'
         )}
         style={{ '--panel-width': `${PANEL_WIDTH}px` }}
