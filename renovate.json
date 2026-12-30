@@ -13,7 +13,6 @@
     ":automergeMinor",
     ":maintainLockFilesMonthly"
   ],
-  "osvVulnerabilityAlerts": true,
   "baseBranchPatterns": ["renovate-updates"],
   "packageRules": [
     {
