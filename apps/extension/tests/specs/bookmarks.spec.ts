@@ -83,7 +83,7 @@ test.describe('Bookmarks Panel', () => {
 
       const webPage = await context.newPage();
       const webUrl = getWebBaseUrl();
-      await webPage.goto(`${webUrl}/persons-panel`);
+      await webPage.goto(`${webUrl}/web-ext/persons-panel`);
       // Seed once so reloads must retain the extension's exact saved bytes.
       await webPage.localStorage.setItem(
         EStorageKey.persons,
@@ -101,7 +101,7 @@ test.describe('Bookmarks Panel', () => {
       await expect(
         webPage.getByTestId(`person-item-${personName}`)
       ).toBeVisible();
-      await webPage.goto(`${webUrl}/bookmark-panel`);
+      await webPage.goto(`${webUrl}/web-ext/bookmark-panel`);
       await expect(
         webPage.getByTestId(`folder-item-${folderName}`)
       ).toBeVisible();

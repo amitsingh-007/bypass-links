@@ -79,7 +79,7 @@ test.describe('Web auth lifecycle', () => {
       .toEqual(SYNCED_CACHES);
 
     await test.step('the panel lists the account bookmarks', async () => {
-      await page.goto('/bookmark-panel');
+      await page.goto('/web-ext/bookmark-panel');
       await new BookmarksPanel(page).verifyBookmarkExists(
         TEST_BOOKMARKS.REACT_DOCS
       );
@@ -147,7 +147,7 @@ test.describe('Web auth lifecycle', () => {
       await signOut(page);
       await signIn(page);
 
-      await page.goto('/bookmark-panel');
+      await page.goto('/web-ext/bookmark-panel');
       await new BookmarksPanel(page).verifyBookmarkExists(
         TEST_BOOKMARKS.REACT_DOCS
       );
@@ -193,7 +193,7 @@ test.describe('Web auth lifecycle', () => {
       await signOut(page);
       await signIn(page);
 
-      await page.goto('/persons-panel');
+      await page.goto('/web-ext/persons-panel');
       await new PersonsPanel(page).verifyPersonExists(TEST_PERSONS.JOHN_NATHAN);
     });
   });

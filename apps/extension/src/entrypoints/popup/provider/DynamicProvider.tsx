@@ -12,6 +12,7 @@ function DynamicProvider({ children }: PropsWithChildren) {
   const ctx: NonNullable<ContextType<typeof DynamicContext>> = {
     location: {
       push: (url: string) => navigate(url),
+      back: () => window.history.back(),
     },
     storage: {
       get: async (key, schema) => {

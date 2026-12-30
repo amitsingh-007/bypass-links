@@ -14,7 +14,7 @@ import { BookmarksPanel } from '../page-object-models/bookmarks-panel';
 
 test.describe('Bookmarks Panel', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/bookmark-panel');
+    await page.goto('/web-ext/bookmark-panel');
     await Promise.race([
       page
         .locator('[data-testid^="bookmark-item-"]')
@@ -173,7 +173,7 @@ test.describe('Bookmarks Panel', () => {
     const panel = new BookmarksPanel(page);
     const folderId = await panel.getFolderId(TEST_FOLDERS.MAIN);
 
-    await page.goto(`/bookmark-panel?folderId=${folderId}`);
+    await page.goto(`/web-ext/bookmark-panel?folderId=${folderId}`);
 
     const expectMainFolder = async () => {
       await expect(panel.getBookmarkCountBadge()).toContainText(
@@ -195,7 +195,7 @@ test.describe('Bookmarks Panel', () => {
   }) => {
     const panel = new BookmarksPanel(page);
 
-    await page.goto('/bookmark-panel?folderId=e2e-unknown-folder');
+    await page.goto('/web-ext/bookmark-panel?folderId=e2e-unknown-folder');
 
     await expect(panel.getBookmarkCountBadge()).toHaveText('Not Found (0)');
     await expect(panel.getBookmarkItems()).toHaveCount(0);
